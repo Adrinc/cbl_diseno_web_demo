@@ -7,16 +7,10 @@ import DemoCTA from '../components/demo/Secciones/DemoCTA.jsx';
 
 <Layout 
   title="Demo Diseños Web | Motor de Layout Dinámico" 
-  showNavBar={true}
+  showNavBar={false}
   demoMode={true}
   showFooter={false}
 >
-  <!-- Hero breve con título e intro -->
-  <DemoHero client:load />
-  
-  <!-- Motor principal: Controles + Preview responsive -->
+  <!-- Control Panel Sticky Full Screen -->
   <DemoExplorer client:load transition:persist />
-  
-  <!-- Call to action final -->
-  <DemoCTA client:load />
 </Layout>

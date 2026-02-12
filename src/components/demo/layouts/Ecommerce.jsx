@@ -173,37 +173,14 @@ const Ecommerce = ({ config }) => {
       </section>
 
       {/* Footer Simplificado */}
-      <footer className={styles.footer}>
+      <section className={styles.footer}>
         <div className={styles.footerContent}>
-          <div className={styles.footerSection}>
-            <h4>Tienda</h4>
-            <ul>
-              <li>Productos</li>
-              <li>Categorías</li>
-              <li>Ofertas</li>
-            </ul>
-          </div>
-          <div className={styles.footerSection}>
-            <h4>Ayuda</h4>
-            <ul>
-              <li>Envíos</li>
-              <li>Devoluciones</li>
-              <li>FAQ</li>
-            </ul>
-          </div>
-          <div className={styles.footerSection}>
-            <h4>Contacto</h4>
-            <ul>
-              <li>Email</li>
-              <li>Chat</li>
-              <li>Teléfono</li>
-            </ul>
-          </div>
+          <p>Productos • Categorías • Ofertas • Envíos • Devoluciones • FAQ • Email • Chat • Teléfono</p>
         </div>
         <div className={styles.footerBottom}>
           <p>© 2024 E-commerce Demo. Todos los derechos reservados.</p>
         </div>
-      </footer>
+      </section>
     </div>
   );
 };

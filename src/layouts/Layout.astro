@@ -34,7 +34,7 @@ const {title, showNavBar=true, showFooter=true, demoMode=false, dataLayout, seoD
 	</head>
 	<header>
 
-		<RouterLinks demoMode={demoMode} transition:persist client:only />
+		<!-- <RouterLinks demoMode={demoMode} transition:persist client:only /> -->
 	<!-- 	<TopMenuSuffle client:only/> -->
 	
 		
@@ -154,8 +154,7 @@ const {title, showNavBar=true, showFooter=true, demoMode=false, dataLayout, seoD
 
 	html {
 	position: relative;
-	overflow: hidden;
-/* 	overflow-x: hidden; */
+	overflow-x: hidden; /* Solo ocultar scroll horizontal */
 	-webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select:none;
@@ -170,13 +169,15 @@ const {title, showNavBar=true, showFooter=true, demoMode=false, dataLayout, seoD
 		font-family: var(--font-family-primary);
 		background: black;
 		z-index: 0;
-	/* 	overflow: hidden; */
+		margin: 0;
+		padding: 0;
 	}
 	
 
 	main {
 		position: relative;
 		z-index: 0;
+		min-height: 100vh;
 /* 		background-color: #00000000 */
 
 	}

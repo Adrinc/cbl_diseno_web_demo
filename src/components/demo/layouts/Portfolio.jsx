@@ -286,7 +286,7 @@ const Portfolio = ({ config }) => {
       </section>
 
       {/* Footer */}
-      <footer className={styles.footer}>
+      <section className={styles.footer}>
         <div className={styles.footerContent}>
           <p>© 2024 Portfolio Demo. Hecho con ❤️ y código limpio.</p>
           <div className={styles.footerSocial}>
@@ -297,7 +297,7 @@ const Portfolio = ({ config }) => {
             ))}
           </div>
         </div>
-      </footer>
+      </section>
     </div>
   );
 };

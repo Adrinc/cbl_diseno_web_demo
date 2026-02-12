@@ -244,48 +244,14 @@ const Saas = ({ config }) => {
       </section>
 
       {/* Footer */}
-      <footer className={styles.footer}>
+      <section className={styles.footer}>
         <div className={styles.footerContent}>
-          <div className={styles.footerSection}>
-            <h4>Producto</h4>
-            <ul>
-              <li>Características</li>
-              <li>Precio</li>
-              <li>Integraciones</li>
-              <li>Changelog</li>
-            </ul>
-          </div>
-          <div className={styles.footerSection}>
-            <h4>Empresa</h4>
-            <ul>
-              <li>Sobre nosotros</li>
-              <li>Careers</li>
-              <li>Blog</li>
-              <li>Prensa</li>
-            </ul>
-          </div>
-          <div className={styles.footerSection}>
-            <h4>Recursos</h4>
-            <ul>
-              <li>Documentación</li>
-              <li>API</li>
-              <li>Guías</li>
-              <li>Estatus</li>
-            </ul>
-          </div>
-          <div className={styles.footerSection}>
-            <h4>Legal</h4>
-            <ul>
-              <li>Privacidad</li>
-              <li>Términos</li>
-              <li>Seguridad</li>
-            </ul>
-          </div>
+          <p>Características • Precio • Integraciones • Sobre nosotros • Careers • Blog • Documentación • API • Guías • Privacidad • Términos • Seguridad</p>
         </div>
         <div className={styles.footerBottom}>
           <p>© 2024 SaaS Demo. Todos los derechos reservados.</p>
         </div>
-      </footer>
+      </section>
     </div>
   );
 };

@@ -506,14 +506,14 @@
   padding: 3rem 2rem;
   background: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
+  text-align: center;
 }
 
 .footerContent {
-  max-width: 1200px;
-  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
+  gap: 1.5rem;
 }
 
 .footerContent p {

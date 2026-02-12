@@ -91,11 +91,22 @@ const DemoExplorer = () => {
   };
 
   return (
-    <section id="demo-explorer" className={styles.explorer}>
-      <div className={styles.container}>
-        
-        {/* Controles superiores */}
-        <div className={styles.controls}>
+    <div className={styles.demoLayout}>
+      {/* Sidebar Sticky con todos los controles */}
+      <aside className={styles.sidebar}>
+        {/* Header del Sidebar */}
+        <div className={styles.sidebarHeader}>
+          <div className={styles.logoSection}>
+            <h1 className={styles.logoTitle}>Demo Studio</h1>
+            <p className={styles.logoSubtitle}>Motor de Diseños Web</p>
+          </div>
+          <a href="/" className={styles.exitButton} aria-label="Salir de la demo">
+            Salir Demo
+          </a>
+        </div>
+
+        {/* Controles */}
+        <div className={styles.sidebarControls}>
           
           {/* Selector de Industria */}
           <div className={styles.controlGroup} role="group" aria-labelledby="industry-label">
@@ -172,7 +183,7 @@ const DemoExplorer = () => {
             {selectedViewport.id === 'desktop' && !isTouchDevice && (
               <div className={styles.widthSlider}>
                 <label htmlFor="width-slider">
-                  Ancho personalizado: <strong>{customWidth}px</strong>
+                  Ancho: <strong>{customWidth}px</strong>
                 </label>
                 <input
                   id="width-slider"
@@ -190,76 +201,62 @@ const DemoExplorer = () => {
               </div>
             )}
           </div>
-        </div>
 
-        {/* Preview del layout */}
-        <div className={styles.previewContainer} role="region" aria-labelledby="preview-title">
-          <h2 id="preview-title" className="sr-only">Vista previa del diseño</h2>
-          <div className={styles.previewHeader}>
-            <div className={styles.browserBar} aria-label="Barra de navegador simulada">
-              <div className={styles.browserDots} aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <div className={styles.browserUrl} role="textbox" aria-readonly="true">
-                https://ejemplo-{selectedIndustry.id}.com
-              </div>
+          {/* Info del diseño activo */}
+          <div className={styles.specsSection} role="complementary" aria-label="Especificaciones del diseño seleccionado">
+            <div className={styles.specCard}>
+              <h4 id="features-heading">Características</h4>
+              <ul aria-labelledby="features-heading">
+                {selectedIndustry.features.map((feature, idx) => (
+                  <li key={idx}>{feature}</li>
+                ))}
+              </ul>
             </div>
           </div>
+        </div>
+      </aside>
 
-          <div 
-            className={styles.previewWrapper} 
-            role="main"
-            aria-label={`Vista previa de diseño ${selectedIndustry.name} en estilo ${selectedStyle.name} para ${selectedViewport.name}`}
-            aria-live="polite"
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${selectedIndustry.id}-${selectedStyle.id}-${selectedViewport.id}`}
-                className={styles.preview}
-                style={{
-                  width: selectedViewport.id === 'desktop' ? `${customWidth}px` : `${selectedViewport.width}px`,
-                }}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-              >
-                <Suspense fallback={<LayoutLoader />}>
-                  {renderLayout()}
-                </Suspense>
-              </motion.div>
-            </AnimatePresence>
+      {/* Área de Preview */}
+      <main className={styles.previewArea}>
+        <div className={styles.previewHeader}>
+          <div className={styles.browserBar} aria-label="Barra de navegador simulada">
+            <div className={styles.browserDots} aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div className={styles.browserUrl} role="textbox" aria-readonly="true">
+              https://ejemplo-{selectedIndustry.id}.com
+            </div>
           </div>
         </div>
 
-        {/* Info del diseño activo */}
-        <div className={styles.specs} role="complementary" aria-label="Especificaciones del diseño seleccionado">
-          <div className={styles.specCard}>
-            <h4 id="features-heading">Características</h4>
-            <ul aria-labelledby="features-heading">
-              {selectedIndustry.features.map((feature, idx) => (
-                <li key={idx}>{feature}</li>
-              ))}
-            </ul>
-          </div>
-          
-          <div className={styles.specCard}>
-            <h4 id="style-specs-heading">Especificaciones de Estilo</h4>
-            <dl aria-labelledby="style-specs-heading">
-              <dt>Tipografía:</dt>
-              <dd>{selectedStyle.characteristics.fontFamily.heading}</dd>
-              <dt>Espaciado:</dt>
-              <dd>{selectedStyle.characteristics.spacing.section}</dd>
-              <dt>Bordes:</dt>
-              <dd>{selectedStyle.characteristics.borderRadius}</dd>
-            </dl>
-          </div>
+        <div 
+          className={styles.previewWrapper} 
+          role="main"
+          aria-label={`Vista previa de diseño ${selectedIndustry.name} en estilo ${selectedStyle.name} para ${selectedViewport.name}`}
+          aria-live="polite"
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${selectedIndustry.id}-${selectedStyle.id}-${selectedViewport.id}`}
+              className={styles.preview}
+              style={{
+                width: selectedViewport.id === 'desktop' ? `${customWidth}px` : `${selectedViewport.width}px`,
+              }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Suspense fallback={<LayoutLoader />}>
+                {renderLayout()}
+              </Suspense>
+            </motion.div>
+          </AnimatePresence>
         </div>
-
-      </div>
-    </section>
+      </main>
+    </div>
   );
 };
 

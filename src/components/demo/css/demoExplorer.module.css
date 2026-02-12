@@ -2,8 +2,7 @@
    UTILITY CLASSES
    ============================================ */
 
-/* Screen reader only - oculto visualmente pero accesible */
-.explorer :global(.sr-only) {
+.demoLayout :global(.sr-only) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -16,69 +15,158 @@
 }
 
 /* ============================================
-   BASE STYLES
+   LAYOUT PRINCIPAL - Full Screen con Sidebar
    ============================================ */
 
-.explorer {
+.demoLayout {
+  display: flex;
   min-height: 100vh;
-  padding: 4rem 0;
-  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  width: 100%;
+  background: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
 }
 
-.container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
+/* ============================================
+   SIDEBAR STICKY (Control Panel)
+   ============================================ */
 
-/* ========== CONTROLES ========== */
-.controls {
+.sidebar {
+  width: 320px;
+  height: 100vh;
   background: white;
-  border-radius: 16px;
-  padding: 2rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  margin-bottom: 3rem;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  align-self: flex-start;
+}
+
+/* Scrollbar personalizado para sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* ============================================
+   SIDEBAR HEADER
+   ============================================ */
+
+.sidebarHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.logoSection {
+  margin-bottom: 1rem;
+}
+
+.logoTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem 0;
+  color: white;
+}
+
+.logoSubtitle {
+  font-size: 0.875rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.exitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.exitButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   SIDEBAR CONTROLS
+   ============================================ */
+
+.sidebarControls {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .controlGroup {
-  margin-bottom: 2rem;
-}
-
-.controlGroup:last-child {
-  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .controlTitle {
-  font-size: 1rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #2d3748;
-  margin-bottom: 1rem;
+  margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-/* Selector de Industria (Tabs) */
+/* ============================================
+   TABS DE INDUSTRIA
+   ============================================ */
+
 .industryTabs {
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .tab {
-  flex: 1;
-  min-width: 150px;
-  padding: 1rem 1.5rem;
+  padding: 0.875rem 1rem;
   background: #f7fafc;
   border: 2px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   font-weight: 600;
   color: #4a5568;
+  font-size: 0.938rem;
 }
 
 .tab:hover {
@@ -90,7 +178,6 @@
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-color: #667eea;
   color: white;
-  transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
   animation: glowPulse 2s ease-in-out infinite;
 }
@@ -106,17 +193,22 @@
 
 .tabIcon {
   font-size: 1.5rem;
+  flex-shrink: 0;
 }
 
 .tabLabel {
-  font-size: 1rem;
+  flex: 1;
+  text-align: left;
 }
 
-/* Selector de Estilo (Radio Buttons) */
+/* ============================================
+   RADIO BUTTONS DE ESTILO
+   ============================================ */
+
 .styleRadios {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .radioLabel {
@@ -133,11 +225,11 @@
 .radioCustom {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
   background: #f7fafc;
   border: 2px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 8px;
   transition: all 0.3s ease;
 }
 
@@ -154,48 +246,51 @@
 }
 
 .radioIcon {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   flex-shrink: 0;
 }
 
 .radioText {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.125rem;
+  flex: 1;
 }
 
 .radioText strong {
-  font-size: 1rem;
+  font-size: 0.938rem;
+  font-weight: 600;
   color: #2d3748;
 }
 
 .radioText small {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   color: #718096;
 }
 
-/* Selector de Viewport */
+/* ============================================
+   BOTONES DE VIEWPORT
+   ============================================ */
+
 .viewportButtons {
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .viewportBtn {
-  flex: 1;
-  min-width: 120px;
-  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
   background: #f7fafc;
   border: 2px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
   font-weight: 600;
   color: #4a5568;
+  font-size: 0.875rem;
 }
 
 .viewportBtn:hover {
@@ -211,28 +306,43 @@
   animation: glowPulse 2s ease-in-out infinite;
 }
 
+.viewportBtn svg {
+  flex-shrink: 0;
+}
+
+.viewportBtn span:nth-child(2) {
+  flex: 1;
+  text-align: left;
+}
+
 .viewportWidth {
   font-size: 0.75rem;
   font-weight: 400;
   opacity: 0.8;
 }
 
-/* Slider de ancho */
+/* ============================================
+   SLIDER DE ANCHO
+   ============================================ */
+
 .widthSlider {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .widthSlider label {
-  display: block;
-  margin-bottom: 0.75rem;
-  font-size: 0.875rem;
+  font-size: 0.813rem;
   color: #4a5568;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .widthSlider strong {
   color: #667eea;
+  font-weight: 700;
 }
 
 .slider {
@@ -250,60 +360,118 @@
   appearance: none;
   width: 20px;
   height: 20px;
-  background: #667eea;
   border-radius: 50%;
+  background: #667eea;
   cursor: pointer;
-  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
 }
 
 .slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-  box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
 }
 
 .slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  background: #667eea;
   border-radius: 50%;
+  background: #667eea;
   cursor: pointer;
   border: none;
-  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
 }
 
 .slider::-moz-range-thumb:hover {
-  transform: scale(1.2);
-  box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
 }
 
-/* ========== PREVIEW ========== */
-.previewContainer {
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  margin-bottom: 3rem;
+/* ============================================
+   SPECS SECTION (Características)
+   ============================================ */
+
+.specsSection {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
 }
+
+.specCard {
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.specCard h4 {
+  font-size: 0.813rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 0.75rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.specCard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.specCard li {
+  font-size: 0.813rem;
+  color: #4a5568;
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.specCard li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: 700;
+}
+
+/* ============================================
+   PREVIEW AREA (Área derecha)
+   ============================================ */
+
+.previewArea {
+  flex: 1;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   PREVIEW HEADER (Browser Bar)
+   ============================================ */
 
 .previewHeader {
-  padding: 1rem;
-  background: #f7fafc;
+  background: white;
   border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 2rem;
+  margin-bottom: 1rem;
 }
 
 .browserBar {
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: white;
   padding: 0.75rem 1rem;
-  border-radius: 8px;
+  background: #f7fafc;
   border: 1px solid #e2e8f0;
+  border-radius: 8px;
 }
 
 .browserDots {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.375rem;
 }
 
 .browserDots span {
@@ -313,299 +481,47 @@
   background: #cbd5e0;
 }
 
-.browserDots span:nth-child(1) { background: #fc8181; }
-.browserDots span:nth-child(2) { background: #fbd38d; }
-.browserDots span:nth-child(3) { background: #68d391; }
+.browserDots span:nth-child(1) {
+  background: #fc5c65;
+}
+
+.browserDots span:nth-child(2) {
+  background: #fd9644;
+}
+
+.browserDots span:nth-child(3) {
+  background: #26de81;
+}
 
 .browserUrl {
   flex: 1;
-  color: #718096;
   font-size: 0.875rem;
-  font-family: 'Courier New', monospace;
+  color: #4a5568;
+  font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+  background: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
 }
 
+/* ============================================
+   PREVIEW WRAPPER
+   ============================================ */
+
 .previewWrapper {
-  padding: 2rem;
-  background: #f7fafc;
+  flex: 1;
   display: flex;
   justify-content: center;
-  min-height: 600px;
-  overflow-x: auto;
+  padding: 2rem;
+  padding-bottom: 4rem;
 }
 
 .preview {
   background: white;
+  border-radius: 8px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  overflow: hidden;
   transition: width 0.3s ease;
-  max-width: 100%;
-}
-
-/* Placeholder temporal */
-.placeholder {
-  padding: 3rem 2rem;
-  text-align: center;
-  min-height: 500px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.placeholder h2 {
-  font-size: 2rem;
-  color: #2d3748;
-  margin-bottom: 0.5rem;
-}
-
-.placeholder p {
-  color: #718096;
-  font-size: 1rem;
-}
-
-.mockContent {
-  margin-top: 2rem;
-  width: 100%;
-  max-width: 600px;
-}
-
-.mockHeader {
-  width: 100%;
-  height: 60px;
-  background: linear-gradient(90deg, #e2e8f0 0%, #cbd5e0 100%);
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-.mockBody {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.mockBox {
-  height: 120px;
-  background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%);
-  border-radius: 8px;
-}
-
-/* ========== SPECS ========== */
-.specs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-}
-
-.specCard {
-  background: white;
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-.specCard h4 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #2d3748;
-  margin-bottom: 1rem;
-  border-bottom: 2px solid #667eea;
-  padding-bottom: 0.5rem;
-}
-
-.specCard ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.specCard li {
-  padding: 0.5rem 0;
-  color: #4a5568;
-  position: relative;
-  padding-left: 1.5rem;
-}
-
-.specCard li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: #667eea;
-  font-weight: bold;
-}
-
-.specCard dl {
-  margin: 0;
-}
-
-.specCard dt {
-  font-weight: 600;
-  color: #2d3748;
-  margin-top: 0.75rem;
-  margin-bottom: 0.25rem;
-}
-
-.specCard dt:first-child {
-  margin-top: 0;
-}
-
-.specCard dd {
-  margin: 0;
-  color: #718096;
-  font-family: 'Courier New', monospace;
-  font-size: 0.875rem;
-  background: #f7fafc;
-  padding: 0.5rem;
-  border-radius: 4px;
-}
-
-/* ========== RESPONSIVE ========== */
-/* ============================================
-   RESPONSIVE - TABLET & MOBILE
-   ============================================ */
-
-@media (max-width: 768px) {
-  .explorer {
-    padding: 2rem 0;
-  }
-
-  .container {
-    padding: 0 1rem;
-  }
-
-  /* Controles optimizados para mobile */
-  .controls {
-    padding: 1.5rem;
-    gap: 2rem;
-  }
-
-  .controlTitle {
-    font-size: 1rem;
-  }
-
-  /* Tabs en columna con botones más grandes */
-  .industryTabs {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .tab {
-    min-width: unset;
-    padding: 1rem 1.5rem;
-    font-size: 1rem;
-  }
-
-  .tabIcon {
-    font-size: 1.75rem;
-  }
-
-  /* Radio buttons stack vertical */
-  .styleRadios {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .radioLabel {
-    width: 100%;
-  }
-
-  .radioCustom {
-    padding: 1rem;
-  }
-
-  .radioIcon {
-    font-size: 2rem;
-  }
-
-  /* Viewport buttons más grandes */
-  .viewportButtons {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .viewportBtn {
-    min-width: unset;
-    width: 100%;
-    padding: 1rem;
-    justify-content: flex-start;
-  }
-
-  /* Ocultar slider en mobile (touch devices) */
-  .widthSlider {
-    display: none;
-  }
-
-  /* Preview optimizado */
-  .previewWrapper {
-    padding: 1rem;
-    min-height: 400px;
-  }
-
-  .preview {
-    width: 100% !important;
-  }
-
-  .browserBar {
-    padding: 0.75rem 1rem;
-  }
-
-  .browserUrl {
-    font-size: 0.75rem;
-  }
-
-  /* Specs en columna */
-  .specs {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .specCard {
-    padding: 1.25rem;
-  }
-}
-
-/* Mobile pequeño - ajustes adicionales */
-@media (max-width: 480px) {
-  .explorer {
-    padding: 1.5rem 0;
-  }
-
-  .controls {
-    padding: 1rem;
-  }
-
-  .tab {
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.75rem 1rem;
-  }
-
-  .tabLabel {
-    font-size: 0.75rem;
-  }
-
-  .radioText strong {
-    font-size: 0.875rem;
-  }
-
-  .radioText small {
-    font-size: 0.75rem;
-  }
-
-  .viewportBtn span:nth-child(2) {
-    display: none; /* Ocultar nombre en mobile muy pequeño */
-  }
-
-  .browserBar {
-    flex-direction: column;
-    gap: 0.5rem;
-    align-items: flex-start;
-  }
-
-  .browserDots {
-    scale: 0.8;
-  }
+  overflow: hidden;
 }
 
 /* ============================================
@@ -639,5 +555,86 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET & MOBILE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 280px;
+  }
+
+  .previewHeader {
+    padding: 0.75rem 1rem;
+  }
+
+  .previewWrapper {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .demoLayout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 50vh;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .previewArea {
+    height: auto;
+    min-height: 50vh;
+  }
+
+  .previewWrapper {
+    padding: 1rem;
+  }
+
+  .preview {
+    width: 100% !important;
+  }
+
+  .browserBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebarHeader {
+    padding: 1rem;
+  }
+
+  .logoTitle {
+    font-size: 1.25rem;
+  }
+
+  .sidebarControls {
+    padding: 1rem;
+  }
+
+  .tab,
+  .radioCustom,
+  .viewportBtn {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .previewHeader {
+    padding: 0.5rem;
+  }
+
+  .previewWrapper {
+    padding: 0.5rem;
   }
 }

@@ -8,7 +8,6 @@
   background: var(--bg-color);
   color: var(--text-color);
   font-family: var(--font-body);
-  overflow-y: auto;
   overflow-x: hidden;
 }
 
@@ -462,41 +461,24 @@
   padding: var(--section-padding);
   background: var(--footer-bg);
   color: var(--footer-text);
+  text-align: center;
 }
 
 .footerContent {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 3rem;
-  margin-bottom: 2rem;
+  text-align: center;
+  padding: 0 2rem;
 }
 
-.footerSection h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0 0 1rem 0;
-  color: var(--footer-heading);
-}
-
-.footerSection ul {
-  list-style: none;
-  padding: 0;
+.footerContent p {
   margin: 0;
-}
-
-.footerSection li {
-  padding: 0.5rem 0;
+  font-size: 0.875rem;
   color: var(--footer-text);
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.footerSection li:hover {
-  color: var(--primary-color);
+  line-height: 1.8;
 }
 
 .footerBottom {
-  padding-top: 2rem;
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
   border-top: 1px solid var(--border-color);
   text-align: center;
 }
@@ -737,11 +719,6 @@
 
 .ecommerce.mobile .testimonialsGrid {
   grid-template-columns: 1fr;
-}
-
-.ecommerce.mobile .footerContent {
-  grid-template-columns: 1fr;
-  gap: 2rem;
 }
 
 .ecommerce.mobile .searchBar {

@@ -9,12 +9,13 @@ import RouterLinks from '../components/react_components/RouterLinks.jsx';
 interface Props {
 	showNavBar?: boolean;
 	showFooter?: boolean;
+	demoMode?: boolean;
 	dataLayout?:any;
 	seoData?:any;
 	title:string;
 }
 
-const {title, showNavBar=true, showFooter=true, dataLayout, seoData } = Astro.props;
+const {title, showNavBar=true, showFooter=true, demoMode=false, dataLayout, seoData } = Astro.props;
 ---
 
 <!doctype html>
@@ -33,7 +34,7 @@ const {title, showNavBar=true, showFooter=true, dataLayout, seoData } = Astro.pr
 	</head>
 	<header>
 
-		<RouterLinks  transition:persist client:only />
+		<RouterLinks demoMode={demoMode} transition:persist client:only />
 	<!-- 	<TopMenuSuffle client:only/> -->
 	
 		

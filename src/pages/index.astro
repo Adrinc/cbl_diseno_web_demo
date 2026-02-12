@@ -1,20 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-import IndexSeccion1 from '../components/index/Secciones/IndexSeccion1.jsx';
-import IndexSeccion2 from '../components/index/Secciones/IndexSeccion2.jsx';
-
+import DemoHero from '../components/demo/Secciones/DemoHero.jsx';
+import DemoExplorer from '../components/demo/Secciones/DemoExplorer.jsx';
+import DemoCTA from '../components/demo/Secciones/DemoCTA.jsx';
 ---
 
-<Layout title="Abraham Domínguez | Creative Full-Stack Engineer & Technical Artist" showFooter={true}>
-
-
-
-
-
-    <IndexSeccion1 client:load transition:persist />
-    <IndexSeccion2 transition:persist client:only/>
-
-
+<Layout 
+  title="Demo Diseños Web | Motor de Layout Dinámico" 
+  showNavBar={true}
+  demoMode={true}
+  showFooter={false}
+>
+  <!-- Hero breve con título e intro -->
+  <DemoHero client:load />
+  
+  <!-- Motor principal: Controles + Preview responsive -->
+  <DemoExplorer client:load transition:persist />
+  
+  <!-- Call to action final -->
+  <DemoCTA client:load />
 </Layout>
-

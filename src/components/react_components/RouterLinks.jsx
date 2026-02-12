@@ -3,12 +3,12 @@ import { LangProvider } from '../../data/signals';
 
 import NavBar from './NavBar';
 
-function RoterLinks() {
+function RoterLinks({ demoMode = false }) {
   return (
     <LangProvider>
       <BrowserRouter>
 
-        <NavBar />
+        <NavBar demoMode={demoMode} />
 
 
         

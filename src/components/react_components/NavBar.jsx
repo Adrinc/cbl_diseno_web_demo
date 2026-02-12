@@ -6,7 +6,7 @@ import { isEnglish, selectedCountry } from "../../data/variables";
 import { useLang } from "../../data/signals";
 import { translations } from "../../data/translations";
 
-const NavBar = () => {
+const NavBar = ({ demoMode = false }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [currentPath, setCurrentPath] = useState("");
@@ -173,15 +173,22 @@ const NavBar = () => {
   };
 
   return (
-    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
+    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""} ${demoMode ? styles.demoMode : ""}`}>
       {/* Overlay para móvil */}
       {isOpen && <div className={styles.overlay} onClick={toggleMenu} />}
       
-      {/* Logo con efecto de hover mejorado */}
-      <div className={styles.logopic}>
-        <img src="/logo_nh_b.png" alt="NetHive Logo" />
-        <div className={styles.logoGlow}></div>
-      </div>
+      {/* Logo o botón Salir Demo */}
+      {demoMode ? (
+        <a href="/" className={styles.exitDemo}>
+          <span className={styles.exitIcon}>←</span>
+          <span>Salir Demo</span>
+        </a>
+      ) : (
+        <div className={styles.logopic}>
+          <img src="/logo_nh_b.png" alt="NetHive Logo" />
+          <div className={styles.logoGlow}></div>
+        </div>
+      )}
 
       {/* Switch de países mejorado */}
       <div className={styles.countrySwitch}>
@@ -193,20 +200,23 @@ const NavBar = () => {
         </div>
         <div
           className={`${styles.switchIconContainer} ${country === "usa" ? styles.active : styles.inactive}`}
-          onClick={() => handleSwitch("usa")}
+          onClick={() => handleSwitch("usa")(oculto en modo demo) */}
+      {!demoMode && (
+        <div 
+          className={`${styles.hamburger} ${isOpen ? styles.active : ""}`} 
+          onClick={toggleMenu} 
+          ref={buttonRef}
+          aria-label="Toggle menu"
         >
-          <img src="/icons/icon_usa.webp" alt="USA" className={styles.switchIcon} />
+          <span className={styles.bar}></span>
+          <span className={styles.bar}></span>
+          <span className={styles.bar}></span>
         </div>
-        <div className={styles.switchIndicator}></div>
-      </div>
+      )}
 
-      {/* Ícono de menú hamburguesa animado */}
-      <div 
-        className={`${styles.hamburger} ${isOpen ? styles.active : ""}`} 
-        onClick={toggleMenu} 
-        ref={buttonRef}
-        aria-label="Toggle menu"
-      >
+      {/* Menú de navegación con indicadores activos (oculto en modo demo) */}
+      {!demoMode && (
+        >
         <span className={styles.bar}></span>
         <span className={styles.bar}></span>
         <span className={styles.bar}></span>
@@ -253,9 +263,11 @@ const NavBar = () => {
           >
             {textosNavbar.contacto}
           </a>
-        </li>
-        
-        {/* Botón de login separado para móvil */}
+      )}
+
+      {/* Grupo de íconos sociales con efectos mejorados (oculto en modo demo) */}
+      {!demoMode && (
+          {/* Botón de login separado para móvil */}
         <li className={`${styles.navItem} ${styles.mobileLoginItem} ${styles.mobileOnly}`}>
           <a className={`${styles.buyButton} ${styles.mobileLoginButton}`} href="#registrarse">
             <span className={styles.buttonText}>{textosNavbar.iniciarSesion}</span>
@@ -267,12 +279,15 @@ const NavBar = () => {
       {/* Grupo de íconos sociales con efectos mejorados */}
       <div className={styles.socialIconsGroup}>
         <a href="https://www.linkedin.com/company/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-          <img src="/icons/linkedin.svg" alt="LinkedIn" className={styles.icon} />
-          <div className={styles.iconRipple}></div>
-        </a>
+      )}
+
+      {/* Botón de contacto con efectos premium (oculto en modo demo) */}
+      {!demoMode && (
+          </a>
         <a href="https://twitter.com/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
           <img src="/icons/twitter.svg" alt="Twitter" className={styles.icon} />
           <div className={styles.iconRipple}></div>
+      )}
         </a>
         <a href="mailto:info@nethive.com" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
           <img src="/icons/email.svg" alt="Email" className={styles.icon} />

@@ -200,7 +200,14 @@ const NavBar = ({ demoMode = false }) => {
         </div>
         <div
           className={`${styles.switchIconContainer} ${country === "usa" ? styles.active : styles.inactive}`}
-          onClick={() => handleSwitch("usa")(oculto en modo demo) */}
+          onClick={() => handleSwitch("usa")}
+        >
+          <img src="/icons/icon_usa.webp" alt="USA" className={styles.switchIcon} />
+        </div>
+        <div className={styles.switchIndicator}></div>
+      </div>
+
+      {/* Ícono de menú hamburguesa animado (oculto en modo demo) */}
       {!demoMode && (
         <div 
           className={`${styles.hamburger} ${isOpen ? styles.active : ""}`} 
@@ -216,14 +223,7 @@ const NavBar = ({ demoMode = false }) => {
 
       {/* Menú de navegación con indicadores activos (oculto en modo demo) */}
       {!demoMode && (
-        >
-        <span className={styles.bar}></span>
-        <span className={styles.bar}></span>
-        <span className={styles.bar}></span>
-      </div>
-
-      {/* Menú de navegación con indicadores activos */}
-      <ul className={`${styles.navMenu} ${isOpen ? styles.active : ""}`} ref={menuRef}>
+        <ul className={`${styles.navMenu} ${isOpen ? styles.active : ""}`} ref={menuRef}>
         <li className={styles.navItem}>
           <a 
             href="/" 
@@ -263,11 +263,9 @@ const NavBar = ({ demoMode = false }) => {
           >
             {textosNavbar.contacto}
           </a>
-      )}
-
-      {/* Grupo de íconos sociales con efectos mejorados (oculto en modo demo) */}
-      {!demoMode && (
-          {/* Botón de login separado para móvil */}
+        </li>
+        
+        {/* Botón de login separado para móvil */}
         <li className={`${styles.navItem} ${styles.mobileLoginItem} ${styles.mobileOnly}`}>
           <a className={`${styles.buyButton} ${styles.mobileLoginButton}`} href="#registrarse">
             <span className={styles.buttonText}>{textosNavbar.iniciarSesion}</span>
@@ -275,33 +273,35 @@ const NavBar = ({ demoMode = false }) => {
           </a>
         </li>
       </ul>
+      )}
 
-      {/* Grupo de íconos sociales con efectos mejorados */}
-      <div className={styles.socialIconsGroup}>
-        <a href="https://www.linkedin.com/company/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+      {/* Grupo de íconos sociales con efectos mejorados (oculto en modo demo) */}
+      {!demoMode && (
+        <div className={styles.socialIconsGroup}>
+          <a href="https://www.linkedin.com/company/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            <img src="/icons/linkedin.svg" alt="LinkedIn" className={styles.icon} />
+            <div className={styles.iconRipple}></div>
+          </a>
+          <a href="https://twitter.com/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            <img src="/icons/twitter.svg" alt="Twitter" className={styles.icon} />
+            <div className={styles.iconRipple}></div>
+          </a>
+          <a href="mailto:info@nethive.com" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            <img src="/icons/email.svg" alt="Email" className={styles.icon} />
+            <div className={styles.iconRipple}></div>
+          </a>
+        </div>
       )}
 
       {/* Botón de contacto con efectos premium (oculto en modo demo) */}
       {!demoMode && (
+        <div className={styles.desktopOnly}>
+          <a className={styles.buyButton} href="#registrarse">
+            <span className={styles.buttonText}>{textosNavbar.iniciarSesion}</span>
+            <div className={styles.buttonShine}></div>
           </a>
-        <a href="https://twitter.com/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-          <img src="/icons/twitter.svg" alt="Twitter" className={styles.icon} />
-          <div className={styles.iconRipple}></div>
+        </div>
       )}
-        </a>
-        <a href="mailto:info@nethive.com" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-          <img src="/icons/email.svg" alt="Email" className={styles.icon} />
-          <div className={styles.iconRipple}></div>
-        </a>
-      </div>
-
-      {/* Botón de contacto con efectos premium */}
-      <div className={styles.desktopOnly}>
-        <a className={styles.buyButton} href="#registrarse">
-          <span className={styles.buttonText}>{textosNavbar.iniciarSesion}</span>
-          <div className={styles.buttonShine}></div>
-        </a>
-      </div>
     </nav>
   );
 };

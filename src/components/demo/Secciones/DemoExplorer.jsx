@@ -3,29 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Monitor, Tablet, Smartphone } from 'lucide-react';
 import { getAllIndustries, getAllStyles, getAllViewports } from '../../../data/demoConfig';
 import Ecommerce from '../layouts/Ecommerce';
+import Saas from '../layouts/Saas';
+import Portfolio from '../layouts/Portfolio';
 import styles from '../css/demoExplorer.module.css';
-
-// Placeholder temporal para SaaS y Portfolio
-const LayoutPlaceholder = ({ industry, style, viewport }) => {
-  return (
-    <div className={styles.placeholder}>
-      <h2>Layout {industry.name}</h2>
-      <p>Estilo: {style.name}</p>
-      <p>Viewport: {viewport.name}</p>
-      <div className={styles.mockContent}>
-        <div className={styles.mockHeader}></div>
-        <div className={styles.mockBody}>
-          <div className={styles.mockBox}></div>
-          <div className={styles.mockBox}></div>
-          <div className={styles.mockBox}></div>
-        </div>
-      </div>
-      <p style={{ marginTop: '2rem', color: '#666', fontSize: '0.875rem' }}>
-        Próximamente...
-      </p>
-    </div>
-  );
-};
 
 const DemoExplorer = () => {
   const industries = getAllIndustries();
@@ -62,14 +42,9 @@ const DemoExplorer = () => {
       case 'ecommerce':
         return <Ecommerce config={config} />;
       case 'saas':
+        return <Saas config={config} />;
       case 'portfolio':
-        return (
-          <LayoutPlaceholder
-            industry={selectedIndustry}
-            style={selectedStyle}
-            viewport={selectedViewport}
-          />
-        );
+        return <Portfolio config={config} />;
       default:
         return null;
     }

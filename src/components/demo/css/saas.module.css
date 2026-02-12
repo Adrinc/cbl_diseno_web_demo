@@ -1,0 +1,865 @@
+/* ============================================
+   BASE STYLES - SAAS
+   ============================================ */
+
+.saas {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: var(--section-padding);
+  min-height: 600px;
+  align-items: center;
+  background: var(--hero-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  width: fit-content;
+  border: 1px solid var(--badge-border);
+}
+
+.heroTitle {
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--primary-color);
+  font-family: var(--font-heading);
+}
+
+.heroSubtitle {
+  font-size: var(--fs-subtitle);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 90%;
+}
+
+.heroActions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.heroCTA,
+.heroSecondary {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.heroCTA {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border-color: var(--cta-bg);
+}
+
+.heroCTA:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.heroSecondary {
+  background: transparent;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.heroSecondary:hover {
+  background: var(--card-bg);
+  border-color: var(--primary-color);
+}
+
+.heroStats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat strong {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.stat span {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.heroVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboardMock {
+  width: 100%;
+  perspective: 1000px;
+}
+
+.mockWindow {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transform: rotateY(-5deg) rotateX(5deg);
+  transition: transform 0.3s ease;
+}
+
+.mockWindow:hover {
+  transform: rotateY(0deg) rotateX(0deg);
+}
+
+.mockHeader {
+  padding: 1rem;
+  background: var(--mock-header-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mockDots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mockDots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mock-dot-color);
+}
+
+.mockContent {
+  padding: 2rem;
+}
+
+.mockChart {
+  width: 100%;
+  height: 200px;
+  background: var(--mock-chart-bg);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.mockMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.mockMetric {
+  height: 80px;
+  background: var(--mock-metric-bg);
+  border-radius: 8px;
+}
+
+/* ============================================
+   FEATURES SECTION
+   ============================================ */
+
+.features {
+  padding: var(--section-padding);
+  background: var(--section-bg);
+}
+
+.featuresHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.sectionTitle {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: var(--primary-color);
+  font-family: var(--font-heading);
+}
+
+.sectionSubtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.featureCard {
+  padding: 2.5rem 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.featureCard:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-color);
+}
+
+.featureIcon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.featureCard h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+  color: var(--text-color);
+}
+
+.featureCard p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ============================================
+   INTEGRATIONS SECTION
+   ============================================ */
+
+.integrations {
+  padding: var(--section-padding);
+  background: var(--bg-color);
+  text-align: center;
+}
+
+.integrationsTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 3rem 0;
+  color: var(--text-color);
+}
+
+.integrationsGrid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.integrationCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  min-width: 100px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.integrationCard:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-5px);
+}
+
+.integrationIcon {
+  font-size: 2rem;
+}
+
+.integrationName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* ============================================
+   PRICING SECTION
+   ============================================ */
+
+.pricing {
+  padding: var(--section-padding);
+  background: var(--section-bg);
+}
+
+.pricingHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricingCard {
+  padding: 2.5rem 2rem;
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.pricingCard:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-color);
+}
+
+.pricingCard.popular {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-popular);
+}
+
+.popularBadge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.375rem 1rem;
+  background: var(--primary-color);
+  color: var(--cta-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.planHeader h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-color);
+}
+
+.planHeader p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0 0 2rem 0;
+}
+
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: 2rem;
+}
+
+.priceSymbol {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.priceAmount {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.pricePeriod {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.priceCustom {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.planFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.planFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.planFeatures li:last-child {
+  border-bottom: none;
+}
+
+.planFeatures svg {
+  color: var(--check-color);
+  flex-shrink: 0;
+}
+
+.planCTA {
+  width: 100%;
+  padding: 1rem;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.planCTA:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.pricingCard.popular .planCTA {
+  background: var(--primary-color);
+  box-shadow: 0 4px 12px var(--cta-shadow);
+}
+
+/* ============================================
+   FAQ SECTION
+   ============================================ */
+
+.faq {
+  padding: var(--section-padding);
+  background: var(--bg-color);
+}
+
+.faqGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.faqItem {
+  padding: 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.faqItem h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: var(--text-color);
+}
+
+.faqItem p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+
+.cta {
+  padding: var(--section-padding);
+  background: var(--cta-section-bg);
+  text-align: center;
+}
+
+.ctaContent h2 {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: var(--cta-title-color);
+  font-family: var(--font-heading);
+}
+
+.ctaContent p {
+  font-size: 1.125rem;
+  color: var(--cta-subtitle-color);
+  margin: 0 0 2rem 0;
+}
+
+.ctaActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ctaButton {
+  padding: 1.25rem 3rem;
+  background: var(--cta-button-bg);
+  color: var(--cta-button-text);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.ctaNote {
+  font-size: 0.875rem;
+  color: var(--cta-note-color);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+  padding: var(--section-padding);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+
+.footerSection h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: var(--footer-heading);
+}
+
+.footerSection ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footerSection li {
+  padding: 0.5rem 0;
+  color: var(--footer-text);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.footerSection li:hover {
+  color: var(--primary-color);
+}
+
+.footerBottom {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.footerBottom p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--footer-text);
+}
+
+/* ============================================
+   STYLE VARIANT: CLASSIC
+   ============================================ */
+
+.saas.classic {
+  --bg-color: #ffffff;
+  --section-bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-color: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --primary-color: #3498db;
+  --border-color: #e0e0e0;
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  
+  --hero-bg: linear-gradient(135deg, #ecf0f1 0%, #d5dbdb 100%);
+  --badge-bg: rgba(52, 152, 219, 0.1);
+  --badge-text: #3498db;
+  --badge-border: rgba(52, 152, 219, 0.3);
+  
+  --cta-bg: #3498db;
+  --cta-text: #ffffff;
+  --check-color: #27ae60;
+  
+  --mock-header-bg: #ecf0f1;
+  --mock-dot-color: #95a5a6;
+  --mock-chart-bg: linear-gradient(135deg, #e8ecef 0%, #d5dade 100%);
+  --mock-metric-bg: #f8f9fa;
+  
+  --cta-section-bg: #2c3e50;
+  --cta-title-color: #ffffff;
+  --cta-subtitle-color: #ecf0f1;
+  --cta-button-bg: #ffffff;
+  --cta-button-text: #2c3e50;
+  --cta-note-color: #bdc3c7;
+  --cta-shadow: rgba(52, 152, 219, 0.3);
+  
+  --footer-bg: #34495e;
+  --footer-text: #bdc3c7;
+  --footer-heading: #ecf0f1;
+  
+  --section-padding: 4rem 2rem;
+  --fs-hero: 3rem;
+  --fs-title: 2.25rem;
+  --fs-subtitle: 1.25rem;
+  
+  --font-heading: 'Georgia', serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --shadow-hover: 0 10px 30px rgba(52, 152, 219, 0.2);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-popular: 0 10px 40px rgba(52, 152, 219, 0.3);
+}
+
+/* ============================================
+   STYLE VARIANT: MODERN
+   ============================================ */
+
+.saas.modern {
+  --bg-color: #0f172a;
+  --section-bg: #1e293b;
+  --card-bg: #1e293b;
+  --text-color: #f8fafc;
+  --text-secondary: #94a3b8;
+  --primary-color: #6366f1;
+  --border-color: #334155;
+  --border-radius: 16px;
+  --border-radius-lg: 20px;
+  
+  --hero-bg: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  --badge-bg: rgba(236, 72, 153, 0.2);
+  --badge-text: #fbbf24;
+  --badge-border: rgba(236, 72, 153, 0.4);
+  
+  --cta-bg: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --cta-text: #ffffff;
+  --check-color: #10b981;
+  
+  --mock-header-bg: #0f172a;
+  --mock-dot-color: #475569;
+  --mock-chart-bg: linear-gradient(135deg, #334155 0%, #475569 100%);
+  --mock-metric-bg: #334155;
+  
+  --cta-section-bg: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  --cta-title-color: #ffffff;
+  --cta-subtitle-color: #e2e8f0;
+  --cta-button-bg: #ffffff;
+  --cta-button-text: #6366f1;
+  --cta-note-color: #cbd5e1;
+  --cta-shadow: rgba(99, 102, 241, 0.5);
+  
+  --footer-bg: #020617;
+  --footer-text: #94a3b8;
+  --footer-heading: #f8fafc;
+  
+  --section-padding: 3rem 1.5rem;
+  --fs-hero: 3.5rem;
+  --fs-title: 2.5rem;
+  --fs-subtitle: 1.25rem;
+  
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --shadow-hover: 0 20px 40px rgba(99, 102, 241, 0.4);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-popular: 0 20px 50px rgba(99, 102, 241, 0.5);
+}
+
+.saas.modern .heroTitle,
+.saas.modern .sectionTitle {
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   STYLE VARIANT: MINIMAL
+   ============================================ */
+
+.saas.minimal {
+  --bg-color: #ffffff;
+  --section-bg: #fafafa;
+  --card-bg: #ffffff;
+  --text-color: #000000;
+  --text-secondary: #666666;
+  --primary-color: #0066ff;
+  --border-color: #e5e5e5;
+  --border-radius: 0px;
+  --border-radius-lg: 0px;
+  
+  --hero-bg: #ffffff;
+  --badge-bg: #000000;
+  --badge-text: #ffffff;
+  --badge-border: #000000;
+  
+  --cta-bg: #000000;
+  --cta-text: #ffffff;
+  --check-color: #0066ff;
+  
+  --mock-header-bg: #f5f5f5;
+  --mock-dot-color: #cccccc;
+  --mock-chart-bg: #f5f5f5;
+  --mock-metric-bg: #fafafa;
+  
+  --cta-section-bg: #000000;
+  --cta-title-color: #ffffff;
+  --cta-subtitle-color: #cccccc;
+  --cta-button-bg: #ffffff;
+  --cta-button-text: #000000;
+  --cta-note-color: #999999;
+  --cta-shadow: rgba(0, 0, 0, 0.3);
+  
+  --footer-bg: #fafafa;
+  --footer-text: #666666;
+  --footer-heading: #000000;
+  
+  --section-padding: 5rem 3rem;
+  --fs-hero: 4rem;
+  --fs-title: 2.75rem;
+  --fs-subtitle: 1.25rem;
+  
+  --font-heading: 'Roboto Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+  
+  --shadow-hover: 0 0 0 2px #000000;
+  --shadow-card: 0 0 0 1px #e5e5e5;
+  --shadow-popular: 0 0 0 3px #0066ff;
+}
+
+.saas.minimal .featureCard:hover,
+.saas.minimal .pricingCard:hover {
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE: TABLET
+   ============================================ */
+
+.saas.tablet .hero {
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.saas.tablet .heroVisual {
+  order: -1;
+}
+
+.saas.tablet .pricingGrid {
+  grid-template-columns: 1fr;
+}
+
+.saas.tablet .heroStats {
+  gap: 2rem;
+}
+
+/* ============================================
+   RESPONSIVE: MOBILE
+   ============================================ */
+
+.saas.mobile .hero {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem 1rem;
+}
+
+.saas.mobile .heroVisual {
+  order: -1;
+}
+
+.saas.mobile .heroTitle {
+  font-size: 2rem;
+}
+
+.saas.mobile .heroActions {
+  flex-direction: column;
+}
+
+.saas.mobile .heroCTA,
+.saas.mobile .heroSecondary {
+  width: 100%;
+}
+
+.saas.mobile .heroStats {
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.saas.mobile .featuresGrid {
+  grid-template-columns: 1fr;
+}
+
+.saas.mobile .pricingGrid {
+  grid-template-columns: 1fr;
+}
+
+.saas.mobile .faqGrid {
+  grid-template-columns: 1fr;
+}
+
+.saas.mobile .footerContent {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.saas.mobile .integrationsGrid {
+  gap: 1rem;
+}
+
+.saas.mobile .ctaButton {
+  width: 100%;
+}

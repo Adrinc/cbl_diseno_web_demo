@@ -71,6 +71,16 @@
   color: white;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5);
+  }
 }
 
 .tabIcon {
@@ -119,6 +129,7 @@
   background: white;
   border-color: #667eea;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  animation: glowPulse 2s ease-in-out infinite;
 }
 
 .radioIcon {
@@ -176,6 +187,7 @@
   border-color: #667eea;
   color: white;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  animation: glowPulse 2s ease-in-out infinite;
 }
 
 .viewportWidth {

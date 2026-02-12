@@ -7,6 +7,18 @@ const Ecommerce = ({ config }) => {
   const { industry, style, viewport } = config;
   const content = industry.mockContent;
 
+  // Mapeo de categorías a URLs de imágenes específicas
+  const categoryImages = {
+    'Audio': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop&q=80',
+    'Wearables': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop&q=80',
+    'Fotografía': 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=400&fit=crop&q=80',
+    'Computación': 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop&q=80',
+    'Tablet': 'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&h=400&fit=crop&q=80',
+    'Monitor': 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=400&fit=crop&q=80',
+    'Accesorios': 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop&q=80',
+    'Gaming': 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&h=400&fit=crop&q=80'
+  };
+
   // Clases dinámicas basadas en estilo y viewport
   const containerClass = `
     ${styles.ecommerce}
@@ -51,7 +63,13 @@ const Ecommerce = ({ config }) => {
           </motion.div>
         </div>
         <div className={styles.heroVisual}>
-          <div className={styles.heroImage}></div>
+          <div className={styles.heroImage}>
+            <img 
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=800&fit=crop&q=80" 
+              alt="Producto destacado - Auriculares Premium"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }}
+            />
+          </div>
         </div>
       </section>
 
@@ -97,7 +115,12 @@ const Ecommerce = ({ config }) => {
             >
               <div className={styles.productImage}>
                 <div className={styles.imagePlaceholder}>
-                  <span>{product.category}</span>
+                  <img 
+                    src={categoryImages[product.category] || `https://source.unsplash.com/400x400/?${product.category.toLowerCase()},product`}
+                    alt={product.name}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    loading="lazy"
+                  />
                 </div>
                 <button className={styles.wishlistBtn}>
                   <Heart size={20} />

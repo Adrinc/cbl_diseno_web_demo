@@ -27,8 +27,9 @@ const DemoExplorer = () => {
   const [selectedViewport, setSelectedViewport] = useState(viewports[2]); // Desktop por defecto
   const [customWidth, setCustomWidth] = useState(1200);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [isMobileScreen, setIsMobileScreen] = useState(false);
 
-  // Detectar touch devices
+  // Detectar touch devices y pantallas móviles
   useEffect(() => {
     const checkTouch = () => {
       setIsTouchDevice(
@@ -38,10 +39,20 @@ const DemoExplorer = () => {
       );
     };
     
-    checkTouch();
-    window.addEventListener('resize', checkTouch);
+    const checkScreenSize = () => {
+      setIsMobileScreen(window.innerWidth < 768);
+    };
     
-    return () => window.removeEventListener('resize', checkTouch);
+    checkTouch();
+    checkScreenSize();
+    
+    window.addEventListener('resize', checkTouch);
+    window.addEventListener('resize', checkScreenSize);
+    
+    return () => {
+      window.removeEventListener('resize', checkTouch);
+      window.removeEventListener('resize', checkScreenSize);
+    };
   }, []);
 
   const handleIndustryChange = (industry) => {
@@ -159,7 +170,8 @@ const DemoExplorer = () => {
             </div>
           </div>
 
-          {/* Selector de Viewport */}
+          {/* Selector de Viewport - Oculto en pantallas móviles reales */}
+          {!isMobileScreen && (
           <div className={styles.controlGroup} role="group" aria-labelledby="viewport-label">
             <h3 id="viewport-label" className={styles.controlTitle}>Tamaño de Pantalla</h3>
             <div className={styles.viewportButtons} role="toolbar">
@@ -201,6 +213,7 @@ const DemoExplorer = () => {
               </div>
             )}
           </div>
+          )}
 
           {/* Info del diseño activo */}
           <div className={styles.specsSection} role="complementary" aria-label="Especificaciones del diseño seleccionado">

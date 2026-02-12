@@ -544,7 +544,7 @@
   --section-bg: #1e293b;
   --card-bg: #1e293b;
   --text-color: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text-secondary: #cbd5e1;
   --primary-color: #6366f1;
   --border-color: #334155;
   --border-radius: 12px;
@@ -588,6 +588,25 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* Mejorar contraste del botón CTA en Hero moderno */
+.ecommerce.modern .heroCTA {
+  background: rgba(255, 255, 255, 0.95);
+  color: #6366f1;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  font-weight: 800;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.ecommerce.modern .heroCTA:hover {
+  background: #ffffff;
+  color: #6366f1;
+  border-color: #ffffff;
+  box-shadow: 0 12px 48px rgba(255, 255, 255, 0.3), 0 4px 16px rgba(99, 102, 241, 0.4);
+  transform: translateY(-3px) scale(1.02);
+}
+
 
 /* ============================================
    STYLE VARIANT: MINIMAL

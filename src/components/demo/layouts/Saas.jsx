@@ -92,12 +92,17 @@ const Saas = ({ config }) => {
                 </div>
               </div>
               <div className={styles.mockContent}>
-                <div className={styles.mockChart}></div>
-                <div className={styles.mockMetrics}>
-                  <div className={styles.mockMetric}></div>
-                  <div className={styles.mockMetric}></div>
-                  <div className={styles.mockMetric}></div>
-                </div>
+                <img 
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=800&fit=crop&q=80" 
+                  alt="Dashboard de analytics y estadísticas en tiempo real"
+                  style={{ 
+                    width: '100%', 
+                    height: '100%', 
+                    objectFit: 'cover', 
+                    borderRadius: '0 0 8px 8px',
+                    opacity: 0.95
+                  }}
+                />
               </div>
             </div>
           </div>

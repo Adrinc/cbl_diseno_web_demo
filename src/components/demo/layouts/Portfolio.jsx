@@ -7,6 +7,14 @@ const Portfolio = ({ config }) => {
   const { industry, style, viewport } = config;
   const content = industry.mockContent;
 
+  // Mapeo de categorías de proyectos a URLs de imágenes específicas
+  const projectImages = {
+    'Desarrollo Web': 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=600&fit=crop',
+    'UI/UX Design': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop',
+    'Branding': 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&h=600&fit=crop',
+    'App Design': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop'
+  };
+
   const containerClass = `
     ${styles.portfolio}
     ${styles[style.id]}
@@ -159,7 +167,12 @@ const Portfolio = ({ config }) => {
             >
               <div className={styles.projectImage}>
                 <div className={styles.imagePlaceholder}>
-                  {project.category}
+                  <img 
+                    src={projectImages[project.category] || `https://source.unsplash.com/800x600/?${project.category.toLowerCase().replace(/ /g, '-')},design`}
+                    alt={project.title}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    loading="lazy"
+                  />
                 </div>
                 <div className={styles.projectOverlay}>
                   <button className={styles.projectViewBtn}>

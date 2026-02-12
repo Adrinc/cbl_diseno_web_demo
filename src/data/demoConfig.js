@@ -56,6 +56,38 @@ export const industryConfig = {
             category: 'Computación',
             image: '/image/demos/ecom-product-4.jpg',
             rating: 4.7
+          },
+          {
+            id: 5,
+            name: 'Tablet Pro 12"',
+            price: 799.99,
+            category: 'Tablet',
+            image: '/image/demos/ecom-product-5.jpg',
+            rating: 4.6
+          },
+          {
+            id: 6,
+            name: 'Monitor 4K Ultra',
+            price: 549.99,
+            category: 'Monitor',
+            image: '/image/demos/ecom-product-6.jpg',
+            rating: 4.8
+          },
+          {
+            id: 7,
+            name: 'Teclado Mecánico RGB',
+            price: 179.99,
+            category: 'Accesorios',
+            image: '/image/demos/ecom-product-7.jpg',
+            rating: 4.9
+          },
+          {
+            id: 8,
+            name: 'Mouse Gaming Pro',
+            price: 89.99,
+            category: 'Gaming',
+            image: '/image/demos/ecom-product-8.jpg',
+            rating: 4.7
           }
         ]
       },

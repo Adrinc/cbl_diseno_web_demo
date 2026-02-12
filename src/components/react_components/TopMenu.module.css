@@ -1,22 +1,4 @@
-@font-face {
-  font-family: 'Inter';
-  src: 
-  url('/fonts/Inter.ttf') format('ttf'),
-  url('/fonts/InterVariable.ttf') format('ttf'),
-  url('/fonts/InterVariable.woff2') format('woff2');
 
-  font-display: swap;
-}
-	@font-face {
-  font-family: 'OpenSans';
-  src: 
-  	url('/fonts/OpenSans.ttf') format('ttf'),
-	url('/fonts/OpenSansRegular.ttf') format('ttf'),
-	url('/fonts/OpenSansRegular.woff') format('woff'),
-	url('/fonts/OpenSansRegular.woff2') format('woff2');
-
-  font-display: swap;
-}
 .mainContainer {
 
     

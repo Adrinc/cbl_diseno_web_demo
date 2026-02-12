@@ -178,13 +178,13 @@ const FootNetHive = () => {
           <p className={styles.copyright}>{textos.copyright}</p>
           <div className={styles.socialLinks}>
             <a href="https://linkedin.com/company/nethive" target="_blank" rel="noopener noreferrer">
-              <img src="/icons/linkedin.svg" alt="LinkedIn" className={styles.socialIcon} />
+              <img src={`${import.meta.env.BASE_URL}/icons/linkedin.svg`} alt="LinkedIn" className={styles.socialIcon} />
             </a>
             <a href="https://twitter.com/nethive" target="_blank" rel="noopener noreferrer">
-              <img src="/icons/twitter.svg" alt="Twitter" className={styles.socialIcon} />
+              <img src={`${import.meta.env.BASE_URL}/icons/twitter.svg`} alt="Twitter" className={styles.socialIcon} />
             </a>
             <a href="mailto:contact@nethive.com">
-              <img src="/icons/email.svg" alt="Email" className={styles.socialIcon} />
+              <img src={`${import.meta.env.BASE_URL}/icons/email.svg`} alt="Email" className={styles.socialIcon} />
             </a>
           </div>
         </div>

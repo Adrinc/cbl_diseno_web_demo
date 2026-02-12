@@ -100,7 +100,7 @@ const DemoExplorer = () => {
             <h1 className={styles.logoTitle}>Demo Studio</h1>
             <p className={styles.logoSubtitle}>Motor de Diseños Web</p>
           </div>
-          <a href="/" className={styles.exitButton} aria-label="Salir de la demo">
+          <a href="https://cbluna.com/" className={styles.exitButton} aria-label="Salir de la demo">
             Salir Demo
           </a>
         </div>

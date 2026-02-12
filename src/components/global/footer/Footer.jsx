@@ -24,7 +24,7 @@ const Footer = () => {
       </div>
 
       <div className={styles.center}>
-        <img src="/image/logos/logo2.png" alt="Logo de la Empresa" className={styles.logo} />
+        <img src={`${import.meta.env.BASE_URL}/image/logos/logo2.png`} alt="Logo de la Empresa" className={styles.logo} />
       </div>
 
       <div className={styles.right} onClick={scrollToTop}>

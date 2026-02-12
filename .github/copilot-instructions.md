@@ -421,6 +421,68 @@ npm run build    # astro check && astro build
 npm run preview  # Preview build localmente
 ```
 
+## Gestión de Assets y Base URL
+
+**CRÍTICO**: Este proyecto usa una base URL configurada en `astro.config.mjs`:
+
+```javascript
+export default defineConfig({
+  base: './cbl_diseno_web_demo',
+  // ...
+});
+```
+
+### Reglas obligatorias para rutas de assets:
+
+#### 1. Archivos `.astro` y componentes React (`.jsx`):
+**SIEMPRE usar `import.meta.env.BASE_URL` para assets en `public/`**
+
+```jsx
+// ✅ CORRECTO
+<img src={`${import.meta.env.BASE_URL}/image/logos/logo.png`} alt="Logo" />
+<link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.png`} />
+
+// ❌ INCORRECTO - se romperá en producción
+<img src="/image/logos/logo.png" alt="Logo" />
+<link rel="icon" href="/favicon.png" />
+```
+
+#### 2. Archivos CSS Modules (`.module.css`):
+**NO usar BASE_URL** - CSS se procesa diferente por Astro
+
+```css
+/* ✅ CORRECTO en .module.css */
+.icon {
+  background-image: url('/image/icon.png');
+}
+```
+
+#### 3. Fonts en archivos CSS globales:
+Para fonts referenciadas desde CSS, agregar manualmente la base:
+
+```css
+/* CORRECTO */
+@font-face {
+  font-family: 'Inter';
+  src: url('./cbl_diseno_web_demo/fonts/Inter.ttf') format('truetype');
+}
+```
+
+### Patrón común: imágenes dinámicas en React
+```jsx
+const MyComponent = () => {
+  return (
+    <div>
+      <img 
+        src={`${import.meta.env.BASE_URL}/image/isotipodemo/nethive.png`} 
+        alt="NetHive" 
+        className={styles.logo} 
+      />
+    </div>
+  );
+};
+```
+
 ## Errores Críticos a Evitar
 
 ### Críticos (Rompen funcionalidad)

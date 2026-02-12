@@ -196,13 +196,13 @@ const NavBar = ({ demoMode = false }) => {
           className={`${styles.switchIconContainer} ${country === "mex" ? styles.active : styles.inactive}`}
           onClick={() => handleSwitch("mex")}
         >
-          <img src="/icons/icon_mex.webp" alt="Mexico" className={styles.switchIcon} />
+          <img src={`${import.meta.env.BASE_URL}/icons/icon_mex.webp`} alt="Mexico" className={styles.switchIcon} />
         </div>
         <div
           className={`${styles.switchIconContainer} ${country === "usa" ? styles.active : styles.inactive}`}
           onClick={() => handleSwitch("usa")}
         >
-          <img src="/icons/icon_usa.webp" alt="USA" className={styles.switchIcon} />
+          <img src={`${import.meta.env.BASE_URL}/icons/icon_usa.webp`} alt="USA" className={styles.switchIcon} />
         </div>
         <div className={styles.switchIndicator}></div>
       </div>
@@ -279,15 +279,15 @@ const NavBar = ({ demoMode = false }) => {
       {!demoMode && (
         <div className={styles.socialIconsGroup}>
           <a href="https://www.linkedin.com/company/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-            <img src="/icons/linkedin.svg" alt="LinkedIn" className={styles.icon} />
+            <img src={`${import.meta.env.BASE_URL}/icons/linkedin.svg`} alt="LinkedIn" className={styles.icon} />
             <div className={styles.iconRipple}></div>
           </a>
           <a href="https://twitter.com/nethive" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-            <img src="/icons/twitter.svg" alt="Twitter" className={styles.icon} />
+            <img src={`${import.meta.env.BASE_URL}/icons/twitter.svg`} alt="Twitter" className={styles.icon} />
             <div className={styles.iconRipple}></div>
           </a>
           <a href="mailto:info@nethive.com" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-            <img src="/icons/email.svg" alt="Email" className={styles.icon} />
+            <img src={`${import.meta.env.BASE_URL}/icons/email.svg`} alt="Email" className={styles.icon} />
             <div className={styles.iconRipple}></div>
           </a>
         </div>

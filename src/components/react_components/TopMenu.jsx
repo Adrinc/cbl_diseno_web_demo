@@ -103,7 +103,7 @@ const TopMenu = () => {
                     </div>
                     <div className='flex flex-row justify-center p-2'>
                         <img
-                        src="/image/logos/logo2.png"
+                        src={`${import.meta.env.BASE_URL}/image/logos/logo2.png`}
                         className={TopMenuStyle.imagemobile}
                         alt='uwifi logo'
                         width="80" height="50"
@@ -136,7 +136,7 @@ const TopMenu = () => {
 
 <img
  
- src="/image/logos/logo2.png"
+ src={`${import.meta.env.BASE_URL}/image/logos/logo2.png`}
     alt='uwifi logo'
     width="80" height="50"
     className={TopMenuStyle.image}

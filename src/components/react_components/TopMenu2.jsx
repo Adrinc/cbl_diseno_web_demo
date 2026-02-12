@@ -106,7 +106,7 @@ const TopMenu = () => {
                     <div className='flex flex-row justify-center p-2'>
                         <img
                         /* loading="lazy" */
-                        src="/image/logos/logo1.png"
+                        src={`${import.meta.env.BASE_URL}/image/logos/logo1.png`}
                         className={TopMenuStyle.imagemobile}
                         alt='uwifi logo'
                         width="100" height="50"
@@ -132,7 +132,7 @@ const TopMenu = () => {
                     </nav>
                       <img
                     alt='small chatbot'
-                    src="/image/logos/logo1.png"
+                    src={`${import.meta.env.BASE_URL}/image/logos/logo1.png`}
                     className={TopMenuStyle.chatbot2}
                 />
                 </div>
@@ -143,7 +143,7 @@ const TopMenu = () => {
 
                 <img
                  
-                 src="/image/logos/logo1.svg"
+                 src={`${import.meta.env.BASE_URL}/image/logos/logo1.svg`}
                     alt='uwifi logo'
                     width="100" height="50"
                     className={TopMenuStyle.image}
@@ -179,7 +179,7 @@ const TopMenu = () => {
                 </div>
                 <img
                     alt='small chatbot'
-                    src="/image/chatbotsmall.svg"
+                    src={`${import.meta.env.BASE_URL}/image/chatbotsmall.svg`}
                     className={TopMenuStyle.chatbot}
                 />
             </div>

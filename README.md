@@ -49,6 +49,33 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## 🔧 Troubleshooting
+
+### "La página no compila" / "astro: not found"
+
+Si encuentras un error de compilación o el comando `astro` no se encuentra, asegúrate de:
+
+1. **Instalar las dependencias** primero:
+   ```sh
+   npm install
+   ```
+
+2. **Verificar que la instalación fue exitosa**:
+   ```sh
+   npm run build
+   ```
+
+3. **Iniciar el servidor de desarrollo**:
+   ```sh
+   npm run dev
+   ```
+
+El proyecto debería estar disponible en `http://localhost:4321/cbl_diseno_web_demo`
+
+### Advertencias de TypeScript
+
+El proyecto puede mostrar advertencias de TypeScript durante la compilación (variables no usadas, iconos deprecados), pero estas **no impiden la compilación** y el sitio funcionará correctamente.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

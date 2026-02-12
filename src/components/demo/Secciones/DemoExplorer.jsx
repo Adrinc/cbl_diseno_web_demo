@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Monitor, Tablet, Smartphone } from 'lucide-react';
 import { getAllIndustries, getAllStyles, getAllViewports } from '../../../data/demoConfig';
+import Ecommerce from '../layouts/Ecommerce';
 import styles from '../css/demoExplorer.module.css';
 
-// Placeholder para los layouts (los crearemos después)
+// Placeholder temporal para SaaS y Portfolio
 const LayoutPlaceholder = ({ industry, style, viewport }) => {
   return (
     <div className={styles.placeholder}>
@@ -19,6 +20,9 @@ const LayoutPlaceholder = ({ industry, style, viewport }) => {
           <div className={styles.mockBox}></div>
         </div>
       </div>
+      <p style={{ marginTop: '2rem', color: '#666', fontSize: '0.875rem' }}>
+        Próximamente...
+      </p>
     </div>
   );
 };
@@ -44,6 +48,31 @@ const DemoExplorer = () => {
   const handleViewportChange = (viewport) => {
     setSelectedViewport(viewport);
     setCustomWidth(viewport.width);
+  };
+
+  // Renderizar el layout según la industria
+  const renderLayout = () => {
+    const config = {
+      industry: selectedIndustry,
+      style: selectedStyle,
+      viewport: selectedViewport
+    };
+
+    switch (selectedIndustry.id) {
+      case 'ecommerce':
+        return <Ecommerce config={config} />;
+      case 'saas':
+      case 'portfolio':
+        return (
+          <LayoutPlaceholder
+            industry={selectedIndustry}
+            style={selectedStyle}
+            viewport={selectedViewport}
+          />
+        );
+      default:
+        return null;
+    }
   };
 
   const getViewportIcon = (viewportId) => {
@@ -177,11 +206,7 @@ const DemoExplorer = () => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
               >
-                <LayoutPlaceholder
-                  industry={selectedIndustry}
-                  style={selectedStyle}
-                  viewport={selectedViewport}
-                />
+                {renderLayout()}
               </motion.div>
             </AnimatePresence>
           </div>

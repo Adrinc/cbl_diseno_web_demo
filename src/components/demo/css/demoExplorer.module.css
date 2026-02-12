@@ -1,3 +1,24 @@
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Screen reader only - oculto visualmente pero accesible */
+.explorer :global(.sr-only) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
 .explorer {
   min-height: 100vh;
   padding: 4rem 0;
@@ -221,6 +242,7 @@
   border-radius: 3px;
   outline: none;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .slider::-webkit-slider-thumb {
@@ -439,6 +461,10 @@
 }
 
 /* ========== RESPONSIVE ========== */
+/* ============================================
+   RESPONSIVE - TABLET & MOBILE
+   ============================================ */
+
 @media (max-width: 768px) {
   .explorer {
     padding: 2rem 0;
@@ -448,26 +474,69 @@
     padding: 0 1rem;
   }
 
+  /* Controles optimizados para mobile */
   .controls {
     padding: 1.5rem;
+    gap: 2rem;
   }
 
+  .controlTitle {
+    font-size: 1rem;
+  }
+
+  /* Tabs en columna con botones más grandes */
   .industryTabs {
     flex-direction: column;
+    gap: 0.75rem;
   }
 
   .tab {
     min-width: unset;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
   }
 
+  .tabIcon {
+    font-size: 1.75rem;
+  }
+
+  /* Radio buttons stack vertical */
+  .styleRadios {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .radioLabel {
+    width: 100%;
+  }
+
+  .radioCustom {
+    padding: 1rem;
+  }
+
+  .radioIcon {
+    font-size: 2rem;
+  }
+
+  /* Viewport buttons más grandes */
   .viewportButtons {
     flex-direction: column;
+    gap: 0.75rem;
   }
 
   .viewportBtn {
     min-width: unset;
+    width: 100%;
+    padding: 1rem;
+    justify-content: flex-start;
   }
 
+  /* Ocultar slider en mobile (touch devices) */
+  .widthSlider {
+    display: none;
+  }
+
+  /* Preview optimizado */
   .previewWrapper {
     padding: 1rem;
     min-height: 400px;
@@ -477,7 +546,98 @@
     width: 100% !important;
   }
 
+  .browserBar {
+    padding: 0.75rem 1rem;
+  }
+
+  .browserUrl {
+    font-size: 0.75rem;
+  }
+
+  /* Specs en columna */
   .specs {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .specCard {
+    padding: 1.25rem;
+  }
+}
+
+/* Mobile pequeño - ajustes adicionales */
+@media (max-width: 480px) {
+  .explorer {
+    padding: 1.5rem 0;
+  }
+
+  .controls {
+    padding: 1rem;
+  }
+
+  .tab {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .tabLabel {
+    font-size: 0.75rem;
+  }
+
+  .radioText strong {
+    font-size: 0.875rem;
+  }
+
+  .radioText small {
+    font-size: 0.75rem;
+  }
+
+  .viewportBtn span:nth-child(2) {
+    display: none; /* Ocultar nombre en mobile muy pequeño */
+  }
+
+  .browserBar {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .browserDots {
+    scale: 0.8;
+  }
+}
+
+/* ============================================
+   LAYOUT LOADER (Lazy Loading)
+   ============================================ */
+
+.layoutLoader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+}
+
+.layoutLoader p {
+  color: #667eea;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.loaderSpinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(102, 126, 234, 0.1);
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

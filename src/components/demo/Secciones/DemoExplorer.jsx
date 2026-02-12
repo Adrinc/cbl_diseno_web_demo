@@ -1,11 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Monitor, Tablet, Smartphone } from 'lucide-react';
 import { getAllIndustries, getAllStyles, getAllViewports } from '../../../data/demoConfig';
-import Ecommerce from '../layouts/Ecommerce';
-import Saas from '../layouts/Saas';
-import Portfolio from '../layouts/Portfolio';
 import styles from '../css/demoExplorer.module.css';
+
+// Lazy load layouts para mejor performance
+const Ecommerce = lazy(() => import('../layouts/Ecommerce'));
+const Saas = lazy(() => import('../layouts/Saas'));
+const Portfolio = lazy(() => import('../layouts/Portfolio'));
+
+// Loading component
+const LayoutLoader = () => (
+  <div className={styles.layoutLoader}>
+    <div className={styles.loaderSpinner}></div>
+    <p>Cargando diseño...</p>
+  </div>
+);
 
 const DemoExplorer = () => {
   const industries = getAllIndustries();
@@ -16,6 +26,23 @@ const DemoExplorer = () => {
   const [selectedStyle, setSelectedStyle] = useState(styles_config[1]); // Modern por defecto
   const [selectedViewport, setSelectedViewport] = useState(viewports[2]); // Desktop por defecto
   const [customWidth, setCustomWidth] = useState(1200);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  // Detectar touch devices
+  useEffect(() => {
+    const checkTouch = () => {
+      setIsTouchDevice(
+        'ontouchstart' in window || 
+        navigator.maxTouchPoints > 0 || 
+        navigator.msMaxTouchPoints > 0
+      );
+    };
+    
+    checkTouch();
+    window.addEventListener('resize', checkTouch);
+    
+    return () => window.removeEventListener('resize', checkTouch);
+  }, []);
 
   const handleIndustryChange = (industry) => {
     setSelectedIndustry(industry);
@@ -71,16 +98,20 @@ const DemoExplorer = () => {
         <div className={styles.controls}>
           
           {/* Selector de Industria */}
-          <div className={styles.controlGroup}>
-            <h3 className={styles.controlTitle}>Industria</h3>
-            <div className={styles.industryTabs}>
+          <div className={styles.controlGroup} role="group" aria-labelledby="industry-label">
+            <h3 id="industry-label" className={styles.controlTitle}>Industria</h3>
+            <div className={styles.industryTabs} role="tablist">
               {industries.map((industry) => (
                 <button
                   key={industry.id}
+                  role="tab"
+                  aria-selected={selectedIndustry.id === industry.id}
+                  aria-label={`Seleccionar industria ${industry.name}`}
                   className={`${styles.tab} ${selectedIndustry.id === industry.id ? styles.active : ''}`}
                   onClick={() => handleIndustryChange(industry)}
+                  tabIndex={selectedIndustry.id === industry.id ? 0 : -1}
                 >
-                  <span className={styles.tabIcon}>{industry.icon}</span>
+                  <span className={styles.tabIcon} aria-hidden="true">{industry.icon}</span>
                   <span className={styles.tabLabel}>{industry.name}</span>
                 </button>
               ))}
@@ -88,8 +119,8 @@ const DemoExplorer = () => {
           </div>
 
           {/* Selector de Estilo */}
-          <div className={styles.controlGroup}>
-            <h3 className={styles.controlTitle}>Estilo Visual</h3>
+          <div className={styles.controlGroup} role="radiogroup" aria-labelledby="style-label">
+            <h3 id="style-label" className={styles.controlTitle}>Estilo Visual</h3>
             <div className={styles.styleRadios}>
               {styles_config.map((style) => (
                 <label
@@ -103,9 +134,10 @@ const DemoExplorer = () => {
                     checked={selectedStyle.id === style.id}
                     onChange={() => handleStyleChange(style)}
                     className={styles.radioInput}
+                    aria-label={`Estilo ${style.name}: ${style.description}`}
                   />
                   <span className={styles.radioCustom}>
-                    <span className={styles.radioIcon}>{style.icon}</span>
+                    <span className={styles.radioIcon} aria-hidden="true">{style.icon}</span>
                     <span className={styles.radioText}>
                       <strong>{style.name}</strong>
                       <small>{style.description}</small>
@@ -117,14 +149,16 @@ const DemoExplorer = () => {
           </div>
 
           {/* Selector de Viewport */}
-          <div className={styles.controlGroup}>
-            <h3 className={styles.controlTitle}>Tamaño de Pantalla</h3>
-            <div className={styles.viewportButtons}>
+          <div className={styles.controlGroup} role="group" aria-labelledby="viewport-label">
+            <h3 id="viewport-label" className={styles.controlTitle}>Tamaño de Pantalla</h3>
+            <div className={styles.viewportButtons} role="toolbar">
               {viewports.map((viewport) => (
                 <button
                   key={viewport.id}
                   className={`${styles.viewportBtn} ${selectedViewport.id === viewport.id ? styles.active : ''}`}
                   onClick={() => handleViewportChange(viewport)}
+                  aria-pressed={selectedViewport.id === viewport.id}
+                  aria-label={`Cambiar a vista ${viewport.name} (${viewport.width} píxeles)`}
                   title={viewport.name}
                 >
                   {getViewportIcon(viewport.id)}
@@ -134,19 +168,24 @@ const DemoExplorer = () => {
               ))}
             </div>
 
-            {/* Slider de ancho personalizado (solo desktop) */}
-            {selectedViewport.id === 'desktop' && (
+            {/* Slider de ancho personalizado (solo desktop sin touch) */}
+            {selectedViewport.id === 'desktop' && !isTouchDevice && (
               <div className={styles.widthSlider}>
-                <label>
+                <label htmlFor="width-slider">
                   Ancho personalizado: <strong>{customWidth}px</strong>
                 </label>
                 <input
+                  id="width-slider"
                   type="range"
                   min="375"
                   max="1920"
                   value={customWidth}
                   onChange={(e) => setCustomWidth(Number(e.target.value))}
                   className={styles.slider}
+                  aria-label={`Ajustar ancho personalizado. Valor actual: ${customWidth} píxeles`}
+                  aria-valuemin={375}
+                  aria-valuemax={1920}
+                  aria-valuenow={customWidth}
                 />
               </div>
             )}
@@ -154,21 +193,27 @@ const DemoExplorer = () => {
         </div>
 
         {/* Preview del layout */}
-        <div className={styles.previewContainer}>
+        <div className={styles.previewContainer} role="region" aria-labelledby="preview-title">
+          <h2 id="preview-title" className="sr-only">Vista previa del diseño</h2>
           <div className={styles.previewHeader}>
-            <div className={styles.browserBar}>
-              <div className={styles.browserDots}>
+            <div className={styles.browserBar} aria-label="Barra de navegador simulada">
+              <div className={styles.browserDots} aria-hidden="true">
                 <span></span>
                 <span></span>
                 <span></span>
               </div>
-              <div className={styles.browserUrl}>
+              <div className={styles.browserUrl} role="textbox" aria-readonly="true">
                 https://ejemplo-{selectedIndustry.id}.com
               </div>
             </div>
           </div>
 
-          <div className={styles.previewWrapper}>
+          <div 
+            className={styles.previewWrapper} 
+            role="main"
+            aria-label={`Vista previa de diseño ${selectedIndustry.name} en estilo ${selectedStyle.name} para ${selectedViewport.name}`}
+            aria-live="polite"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${selectedIndustry.id}-${selectedStyle.id}-${selectedViewport.id}`}
@@ -181,17 +226,19 @@ const DemoExplorer = () => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
               >
-                {renderLayout()}
+                <Suspense fallback={<LayoutLoader />}>
+                  {renderLayout()}
+                </Suspense>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
         {/* Info del diseño activo */}
-        <div className={styles.specs}>
+        <div className={styles.specs} role="complementary" aria-label="Especificaciones del diseño seleccionado">
           <div className={styles.specCard}>
-            <h4>Características</h4>
-            <ul>
+            <h4 id="features-heading">Características</h4>
+            <ul aria-labelledby="features-heading">
               {selectedIndustry.features.map((feature, idx) => (
                 <li key={idx}>{feature}</li>
               ))}
@@ -199,8 +246,8 @@ const DemoExplorer = () => {
           </div>
           
           <div className={styles.specCard}>
-            <h4>Especificaciones de Estilo</h4>
-            <dl>
+            <h4 id="style-specs-heading">Especificaciones de Estilo</h4>
+            <dl aria-labelledby="style-specs-heading">
               <dt>Tipografía:</dt>
               <dd>{selectedStyle.characteristics.fontFamily.heading}</dd>
               <dt>Espaciado:</dt>
